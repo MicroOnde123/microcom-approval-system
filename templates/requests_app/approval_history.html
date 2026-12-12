@@ -110,7 +110,7 @@
 
                             {% if approval.request.status == "APPROVED" %}
 
-                            {% if approval.request.metadata_json.permission_group %}
+                            {% if approval.request.request_type.is_permission_request and approval.request.metadata_json.permission_group %}
 
                             <a href="{% url 'permission_document' approval.request.id %}?next={{ current_list_url|urlencode }}"
                                 class="btn btn-secondary" target="_blank">

@@ -125,7 +125,7 @@ def site_names(request, archive_log_id=None):
                          if row.get("archive_log_id") == archive_log_id), {})
         return [row["name"] for row in snapshot["sites"]] if snapshot.get("sites") is not None else (
             [snapshot["site_text"]] if snapshot.get("site_text") else [])
-    if metadata.get("permission_group") != "SITE_AUTHORIZATION":
+    if not request.request_type.is_permission_request or metadata.get("permission_group") != "SITE_AUTHORIZATION":
         return []
     if request.status not in ("DRAFT", "RETURNED"):
         current = metadata.get("agent_current_attempt")

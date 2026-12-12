@@ -34,7 +34,7 @@
 {% include "invoicing/return_notes/links.html" %}
 <div class="actions-inline" aria-label="{% trans 'Document actions' %}">{% if request_obj.status == "APPROVED" %}
 
-            {% if request_obj.metadata_json.permission_group %}
+            {% if request_obj.request_type.is_permission_request and request_obj.metadata_json.permission_group %}
                 <a href="{% url 'permission_document' request_obj.id %}?next={{ request.get_full_path|urlencode }}" class="btn btn-secondary" target="_blank">
                     {% trans "Permission Document" %}
                 </a>
@@ -161,7 +161,7 @@
 
 </div>
 
-{% if request_obj.metadata_json.permission_group %}
+{% if request_obj.request_type.is_permission_request and request_obj.metadata_json.permission_group %}
 
 <h3 style="margin-top: 30px;">
     {% trans "Permission Details" %}
@@ -262,7 +262,7 @@
 
 {% endif %}
 
-{% if not request_obj.metadata_json.permission_group %}
+{% if request_obj.request_type.requires_materials %}
 
 <h3 style="margin-top: 30px;">
     {% trans "Materials" %}

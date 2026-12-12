@@ -111,7 +111,7 @@ def archive_attempt(request, log_id):
 
 def rendered_names(request):
     metadata = request.metadata_json or {}
-    if metadata.get("permission_group") != "SITE_AUTHORIZATION":
+    if not request.request_type.is_permission_request or metadata.get("permission_group") != "SITE_AUTHORIZATION":
         return ""
     if request.status not in ("DRAFT", "RETURNED"):
         current = metadata.get("agent_current_attempt")

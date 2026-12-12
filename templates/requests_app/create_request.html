@@ -381,6 +381,19 @@ document.addEventListener("DOMContentLoaded", function () {
         const selectedValue = typeSelect.value;
         const behavior = requestTypeBehavior[selectedValue] || {};
 
+        // Hidden permission fields must not be submitted for other request types.
+        permissionSection.querySelectorAll("input, select, textarea").forEach(function (field) {
+            if (!behavior.is_permission_request) {
+                if (!field.disabled) {
+                    field.disabled = true;
+                    field.dataset.disabledByRequestType = "true";
+                }
+            } else if (field.dataset.disabledByRequestType === "true") {
+                field.disabled = false;
+                delete field.dataset.disabledByRequestType;
+            }
+        });
+
         permissionSection.style.display = "none";
         materialsSection.style.display = "none";
         amountSection.style.display = "none";

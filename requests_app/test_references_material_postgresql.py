@@ -67,6 +67,172 @@ class MaterialReferencePostgreSQLTests(TransactionTestCase):
         self.assertEqual(self.material.stock_quantity, Decimal("22"))
         self.assertEqual(StockMovement.objects.filter(request=request, movement_type="OUT").count(), 1)
 
+    def assert_no_permission_metadata(self, request):
+        request.refresh_from_db()
+        metadata = request.metadata_json or {}
+
+        for key in (
+            "permission_group", "permission_subgroup",
+            "destination", "exit_reason", "departure_time",
+            "return_time", "arrival_time", "driver_name",
+            "site", "valid_from", "valid_to",
+            "microcom_agents", "tt", "external_persons",
+            "site_selections", "agent_selections",
+        ):
+            self.assertNotIn(key, metadata)
+
+    def contaminated_payload(self, data, group):
+        data.update({
+            "permission_group": group,
+            "site": "Synthetic authorization site",
+            "destination": "Synthetic destination",
+            "microcom_agents": "Synthetic agent",
+        })
+        return data
+
+    def test_material_http_ignores_site_authorization(self):
+        data = self.contaminated_payload(
+            self.payload(self.token("create")),
+            "SITE_AUTHORIZATION",
+        )
+
+        with allocation_clock(self.moment):
+            response = self.client.post(
+                reverse("create_request"), data
+            )
+
+        self.assertEqual(response.status_code, 302)
+        request = Request.objects.get()
+
+        self.assertEqual(request.status, "IN_REVIEW")
+        self.assert_no_permission_metadata(request)
+        self.assertEqual(request.material_items.count(), 1)
+
+        self.approve(request)
+
+    def test_material_http_ignores_leave_permission(self):
+        data = self.contaminated_payload(
+            self.payload(self.token("create")),
+            "LEAVE_PERMISSION",
+        )
+
+        with allocation_clock(self.moment):
+            response = self.client.post(
+                reverse("create_request"), data
+            )
+
+        self.assertEqual(response.status_code, 302)
+        request = Request.objects.get()
+
+        self.assertEqual(request.status, "IN_REVIEW")
+        self.assert_no_permission_metadata(request)
+        self.assertEqual(request.material_items.count(), 1)
+
+        self.approve(request)
+
+    def test_material_http_edit_cleans_contaminated_draft(self):
+        with allocation_clock(self.moment):
+            response = self.client.post(
+                reverse("create_request"),
+                self.payload(self.token("create"), "save_draft"),
+            )
+
+        self.assertEqual(response.status_code, 302)
+        request = Request.objects.get()
+        self.assertEqual(request.status, "DRAFT")
+
+        number = request.request_number
+
+        Request.objects.filter(pk=request.pk).update(
+            metadata_json={
+                "permission_group": "SITE_AUTHORIZATION",
+                "site": "Incorrect historical site",
+                "custom_metadata": {"preserved": True},
+            }
+        )
+
+        request.refresh_from_db()
+
+        data = self.contaminated_payload(
+            self.payload(
+                self.token(f"edit:{request.pk}"),
+                request=request,
+            ),
+            "SITE_AUTHORIZATION",
+        )
+
+        response = self.client.post(
+            reverse("edit_request", args=[request.pk]),
+            data,
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assert_no_permission_metadata(request)
+        self.assertEqual(request.status, "IN_REVIEW")
+        self.assertEqual(request.request_number, number)
+        self.assertEqual(
+            request.metadata_json.get("custom_metadata"),
+            {"preserved": True},
+        )
+
+        self.approve(request)
+
+    def test_material_http_resubmission_cleans_metadata(self):
+        with allocation_clock(self.moment):
+            response = self.client.post(
+                reverse("create_request"),
+                self.payload(self.token("create")),
+            )
+
+        self.assertEqual(response.status_code, 302)
+        request = Request.objects.get()
+        number = request.request_number
+
+        return_step(
+            request.approvals.get(step_order=1),
+            self.actor,
+            "Synthetic correction",
+        )
+
+        request.refresh_from_db()
+        self.assertEqual(request.status, "RETURNED")
+
+        metadata = dict(request.metadata_json or {})
+        metadata.update({
+            "permission_group": "LEAVE_PERMISSION",
+            "destination": "Incorrect historical destination",
+        })
+
+        Request.objects.filter(pk=request.pk).update(
+            metadata_json=metadata
+        )
+
+        request.refresh_from_db()
+
+        data = self.contaminated_payload(
+            self.payload(
+                self.token(f"edit:{request.pk}"),
+                "resubmit",
+                request,
+            ),
+            "LEAVE_PERMISSION",
+        )
+
+        data["description"] = "Corrected material request"
+
+        response = self.client.post(
+            reverse("edit_request", args=[request.pk]),
+            data,
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assert_no_permission_metadata(request)
+        self.assertEqual(request.status, "IN_REVIEW")
+        self.assertEqual(request.request_number, number)
+        self.assertEqual(request.approvals.count(), 2)
+
+        self.approve(request)
+
     def test_material_http_creation_retry_and_one_deduction(self):
         token = self.token("create"); data = self.payload(token)
         with patch("requests_app.services.send_notification_email") as notify, allocation_clock(self.moment):

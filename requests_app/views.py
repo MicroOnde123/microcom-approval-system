@@ -141,6 +141,22 @@ def save_attachments(request, req):
 
 def build_permission_metadata(form):
     cleaned = form.cleaned_data
+    request_type = cleaned.get("request_type")
+
+    if request_type and not request_type.is_permission_request:
+        from copy import deepcopy
+        metadata = deepcopy(form.instance.metadata_json or {})
+        permission_keys = (
+            "permission_group", "permission_subgroup",
+            "destination", "exit_reason", "departure_time",
+            "return_time", "arrival_time", "driver_name",
+            "site", "valid_from", "valid_to",
+            "microcom_agents", "tt", "external_persons",
+            "site_selections", "agent_selections",
+        )
+        for key in permission_keys:
+            metadata.pop(key, None)
+        return metadata
 
     metadata = {
         "permission_group": cleaned.get("permission_group"),
@@ -1091,7 +1107,7 @@ def permission_document(request, request_id):
     metadata = dict(request_obj.metadata_json or {})
     metadata["microcom_agents"] = request_obj.agent_names
 
-    if not metadata.get("permission_group"):
+    if not request_obj.request_type.is_permission_request or not metadata.get("permission_group"):
         messages.error(request, "This request is not a permission request.")
         return redirect("request_detail", request_id=request_obj.id)
 
@@ -1816,7 +1832,7 @@ def administration_report_document(request, request_id):
     metadata = dict(request_obj.metadata_json or {})
     metadata["microcom_agents"] = request_obj.agent_names
 
-    if metadata.get("permission_group"):
+    if request_obj.request_type.is_permission_request and metadata.get("permission_group"):
         approvals = request_obj.approvals.filter(
             status="APPROVED"
         ).order_by("step_order")
