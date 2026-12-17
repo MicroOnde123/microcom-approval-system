@@ -106,10 +106,10 @@ class EntriesExportTests(TestCase):
         self.client.force_login(self.user)
         response = self.client.get(reverse('export_material_report_excel'), HTTP_HOST='127.0.0.1')
         self.assertEqual(response.status_code, 413)
-        with override_settings(STOCK_REPORT_EXPORT_MAX_ROWS=16):
-            # 6 request lines + 1 movement + 2 inventory + 1 receipt + 6 reconciliation.
+        with override_settings(STOCK_REPORT_EXPORT_MAX_ROWS=22):
+            # 6 request + 1 movement + 2 inventory + 1 receipt + 6 physical + 6 outcomes.
             self.export()
-        with override_settings(STOCK_REPORT_EXPORT_MAX_ROWS=15):
+        with override_settings(STOCK_REPORT_EXPORT_MAX_ROWS=21):
             self.assertEqual(self.client.get(reverse('export_material_report_excel'), HTTP_HOST='127.0.0.1').status_code, 413)
 
     def test_read_only_price_confidentiality_and_query_count(self):

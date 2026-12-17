@@ -53,7 +53,7 @@ class InteractiveWorkbookTests(TestCase):
             with self.subTest(lang=lang):
                 raw=BytesIO();sample(lang).save(raw);raw.seek(0);wb=load_workbook(raw)
                 tables=[table for sheet in wb for table in sheet.tables.values()]
-                self.assertEqual(len(tables),6)
+                self.assertEqual(len(tables),7)
                 self.assertEqual(len({t.name for t in tables}),len(tables))
                 self.assertFalse(wb._external_links)
                 self.assertIsNone(wb.vba_archive)
@@ -116,8 +116,8 @@ class InteractiveWorkbookTests(TestCase):
                 wb=sample(language);raw=BytesIO();wb.save(raw);raw.seek(0)
                 with zipfile.ZipFile(raw) as archive:
                     tables=[ET.fromstring(archive.read(name)) for name in archive.namelist() if name.startswith('xl/tables/')]
-                    self.assertEqual(len({t.get('id') for t in tables}),6)
-                    self.assertEqual(len({t.get('displayName').casefold() for t in tables}),6)
+                    self.assertEqual(len({t.get('id') for t in tables}),7)
+                    self.assertEqual(len({t.get('displayName').casefold() for t in tables}),7)
                     for table in tables:
                         left,top,right,bottom=range_boundaries(table.get('ref'))
                         self.assertGreater(bottom,top)

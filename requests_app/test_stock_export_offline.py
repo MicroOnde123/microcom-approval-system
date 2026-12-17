@@ -63,7 +63,16 @@ class StockExportOfflineTests(TestCase):
     def test_original_sheets_and_four_charts_retained(self):
         wb=self.render_export()
         self.assertEqual(wb.sheetnames[:4],['Material Report','Dashboard','Graphs','Stock Movements'])
-        self.assertEqual(wb.sheetnames[4:],['Succursale Summary','Material Group Summary','Monthly Statistics','Current Stock Inventory','Material Entries','Issuance and Returns','Visible Totals'])
+        self.assertEqual(wb.sheetnames[4:], [
+            'Succursale Summary',
+            'Material Group Summary',
+            'Monthly Statistics',
+            'Current Stock Inventory',
+            'Material Entries',
+            'Issuance and Returns',
+            'Material Reconciliation',
+            'Visible Totals',
+        ])
         self.assertEqual(len(wb['Graphs']._charts),4)
         self.assertEqual(wb.active.max_column,21)
         self.assertEqual(wb.active.freeze_panes,'A5')

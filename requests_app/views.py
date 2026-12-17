@@ -21,6 +21,7 @@ from .forms import MaterialIssueNoteForm, RequestForm, RequestMaterialItemFormSe
 from .approval_forms import ApprovalActionForm
 from .stock_forms import ReturnToStockForm
 from .stock_services import RETURN_TOKEN_SALT, material_return_totals, return_material_stock
+from .stock_report_export import report_snapshot
 from .models import Request, RequestApproval, RequestAttachment, RequestMaterialItem, StockMovement, RequestAuditLog
 from .services import submit_request, approve_step, reject_step, return_step, resubmit_request
 from .resubmission import REASONS, is_general_permission, record_description_change
@@ -1568,6 +1569,7 @@ def notification_count(request):
 
 
 @login_required
+@report_snapshot
 def export_material_report_excel(request):
     if not is_stock_manager(request.user):
         return HttpResponseForbidden(
@@ -1581,6 +1583,7 @@ def export_material_report_excel(request):
     from .stock_report_inventory import load_current_inventory, add_current_inventory
     from .stock_report_entries import load_material_entries, add_material_entries
     from .stock_report_reconciliation import load_issuance_returns, add_issuance_returns
+    from .stock_report_outcomes import load_material_outcomes, add_material_outcomes
     from .stock_report_operational import load_warehouse_movements, add_operational_reporting
     filters = ExportFilterForm(request.GET)
     if not filters.is_valid():
@@ -1602,6 +1605,10 @@ def export_material_report_excel(request):
         used_rows += len(entries)
         reconciliation = load_issuance_returns(request.user, requests, movements, limit, used_rows)
         used_rows += len(reconciliation)
+        material_outcomes = load_material_outcomes(
+            request.user, reconciliation, limit, used_rows
+        )
+        used_rows += len(material_outcomes)
         warehouse_movements, additional_movements = load_warehouse_movements(
             request.user, rows, warehouse_filters.cleaned_data, movements, limit, used_rows)
         used_rows += additional_movements
@@ -1744,6 +1751,7 @@ def export_material_report_excel(request):
         add_current_inventory(workbook, request.user, inventory)
         add_material_entries(workbook, request.user, entries, warehouse_filters.cleaned_data)
         add_issuance_returns(workbook, request.user, reconciliation)
+        add_material_outcomes(workbook, request.user, material_outcomes)
         add_operational_reporting(workbook, requests, inventory, entries, reconciliation,
                                   warehouse_movements, warehouse_filters.cleaned_data)
         protect_text_cells(workbook)

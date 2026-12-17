@@ -49,3 +49,4 @@ ADMINISTRATION_REPORT_REQUEST_TYPE_CODE = "AUTORISATION_GENERAL"
 MATERIAL_RETURN_NOTE_UI_ENABLED = False
 
 CSRF_FAILURE_VIEW = "inventory.entry_i18n.csrf_failure"
+TEST_RUNNER = "config.stock_report_sqlite_runner.StockReportSQLiteRunner"

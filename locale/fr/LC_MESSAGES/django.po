@@ -5274,3 +5274,75 @@ msgstr "Peut émettre des états récapitulatifs après retours"
 #: invoicing/adjusted_services.py invoicing/adjusted_views.py invoicing/adjusted_pdf.py
 msgid "Can print and download adjusted invoice statements"
 msgstr "Peut imprimer et télécharger les états récapitulatifs après retours"
+
+msgid "Verified Client Installed"
+msgstr "Installé CLIENT vérifié"
+
+msgid "Verified Microcom Used"
+msgstr "Utilisé MICROCOM vérifié"
+
+msgid "Verified Retained"
+msgstr "Conservé vérifié"
+
+msgid "Unreconciled Quantity"
+msgstr "Quantité non régularisée"
+
+msgid "Outcome Status"
+msgstr "État de la régularisation"
+
+msgid "Latest Revision"
+msgstr "Dernière révision"
+
+msgid "Reconciliation Date"
+msgstr "Date de régularisation"
+
+msgid "Reported By"
+msgstr "Déclaré par"
+
+msgid "Reconciliation Reason"
+msgstr "Motif de la régularisation"
+
+msgid "Recorded Client Installed"
+msgstr "Installé CLIENT déclaré"
+
+msgid "Recorded Microcom Used"
+msgstr "Utilisé MICROCOM déclaré"
+
+msgid "Recorded Retained"
+msgstr "Conservé déclaré"
+
+msgid "Recorded Returned"
+msgstr "Retourné déclaré"
+
+msgid "Historical Outcome Units"
+msgstr "Unités des résultats déclarés"
+
+msgid "Unreconciled"
+msgstr "Non régularisé"
+
+msgid "Outdated reconciliation"
+msgstr "Régularisation périmée"
+
+msgid "No confirmed issuance"
+msgstr "Aucune sortie confirmée"
+
+msgid "Inconsistent evidence"
+msgstr "Données incohérentes"
+
+msgid "No material reconciliation evidence for the selected requests."
+msgstr "Aucune régularisation de matériel pour les demandes sélectionnées."
+
+msgid "Latest available reconciliation at export time for selected approved requests; not the historical state at the selected date."
+msgstr "Dernière régularisation disponible à l’export pour les demandes approuvées sélectionnées ; elle ne représente pas l’état historique à la date sélectionnée."
+
+msgid "Too many reconciliation lines. Narrow the report filters."
+msgstr "Trop de lignes de régularisation. Réduisez le périmètre du rapport."
+
+msgid "Reconciliation text exceeds Excel's cell limit."
+msgstr "Le texte de régularisation dépasse la limite de cellule Excel."
+
+msgid "Material export requires an independent reporting snapshot."
+msgstr "L’export de matériel nécessite un instantané de rapport indépendant."
+
+msgid "Verified outcomes exclude outdated or inconsistent reconciliations. Recorded outcomes preserve the latest historical declaration. Physical returns come from stock movements. Physical quantities use current catalogue units; historical outcome units are separate. Blank quantities are unknown or unverified. Original classification and financial records remain unchanged."
+msgstr "Les résultats vérifiés excluent les régularisations périmées ou incohérentes. Les résultats déclarés conservent la dernière déclaration historique. Les retours physiques proviennent des mouvements de stock. Les quantités physiques utilisent les unités actuelles du catalogue ; les unités historiques sont séparées. Les quantités vides sont inconnues ou non vérifiées. Le classement initial et les documents financiers restent inchangés."

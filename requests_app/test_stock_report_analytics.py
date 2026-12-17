@@ -61,7 +61,7 @@ class StockReportAnalyticsTests(TestCase):
                  patch("requests_app.stock_report_operational.add_operational_reporting"):
                 _, original = self.export(params)
             _, enhanced = self.export(params)
-        self.assertEqual(enhanced.sheetnames, ["Material Report", "Dashboard", "Graphs", "Stock Movements", "Succursale Summary", "Material Group Summary", "Monthly Statistics", "Current Stock Inventory", "Material Entries", "Issuance and Returns", "Visible Totals"])
+        self.assertEqual(enhanced.sheetnames, ["Material Report", "Dashboard", "Graphs", "Stock Movements", "Succursale Summary", "Material Group Summary", "Monthly Statistics", "Current Stock Inventory", "Material Entries", "Issuance and Returns", "Material Reconciliation", "Visible Totals"])
         before, after = original.active, enhanced.active
         self.assertEqual(list(before.values), list(after.values))
         for row in before:
@@ -134,7 +134,7 @@ class StockReportAnalyticsTests(TestCase):
         for language, names, message in (("en", ["Material Report", "Dashboard", "Graphs"], "No approved-request demand"),
                                          ("fr", ["Rapport de matériel", "Tableau de bord", "Graphiques"], "Aucune demande approuvée")):
             _, wb = self.export({"q": "no-match"}, language)
-            self.assertEqual(wb.sheetnames, names + (["Mouvements de stock", "Synthèse par succursale", "Synthèse par groupe matériel", "Statistiques mensuelles", "Stock actuel", "Entrées de matériel", "Sorties et retours", "Totaux visibles"] if language == "fr" else ["Stock Movements", "Succursale Summary", "Material Group Summary", "Monthly Statistics", "Current Stock Inventory", "Material Entries", "Issuance and Returns", "Visible Totals"]))
+            self.assertEqual(wb.sheetnames, names + (["Mouvements de stock", "Synthèse par succursale", "Synthèse par groupe matériel", "Statistiques mensuelles", "Stock actuel", "Entrées de matériel", "Sorties et retours", "Régularisation du matériel", "Totaux visibles"] if language == "fr" else ["Stock Movements", "Succursale Summary", "Material Group Summary", "Monthly Statistics", "Current Stock Inventory", "Material Entries", "Issuance and Returns", "Material Reconciliation", "Visible Totals"]))
             self.assertEqual(wb.active.max_row, 5)  # Empty table has a visibility formula.
             self.assertEqual(wb.worksheets[1]["D10"].value, 0)
             for sheet in wb.worksheets[1:3]:

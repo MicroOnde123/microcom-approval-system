@@ -95,7 +95,7 @@ class FoundationsOfflineTests(TestCase):
     @override_settings(STOCK_REPORT_EXPORT_MAX_SUMMARY_ROWS=1)
     def test_generated_limit_is_http_413(self):
         request = RequestFactory().get('/')
-        request.user = SimpleNamespace(is_authenticated=True, is_superuser=True)
+        request.user = SimpleNamespace(is_authenticated=True, is_active=True, is_superuser=True, has_perm=lambda permission: False)
         from . import stock_report_export as export
         from .test_stock_export_offline import fixture
         with patch('requests_app.views.get_filtered_material_report_requests', return_value=[fixture()]), \

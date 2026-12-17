@@ -21,7 +21,7 @@ def enhance(workbook):
     summary = workbook.create_sheet(tr('Visible Totals', 'Totaux visibles'))
     summary.append([tr('Interactive detail totals', 'Totaux interactifs des détails')])
     summary.append([tr('Filter detail tables. Visible totals exclude filtered and manually hidden rows. Full export totals are fixed baselines; other analytics retain their original scope. Totals include numeric evidence only, excluding unknown and precision-preserving text values.',
-                       'Filtrez les tableaux de détails. Les totaux visibles excluent les lignes filtrées et masquées manuellement. Les totaux exportés restent fixes ; les autres analyses conservent leur périmètre initial.')])
+                       'Filtrez les tableaux de détails. Les totaux visibles excluent les lignes filtrées et masquées manuellement. Les totaux exportés restent fixes ; les autres analyses conservent leur périmètre initial. Seules les données numériques sont totalisées, hors valeurs inconnues et textes préservant la précision.')])
     summary.append([tr('Use Calculate Now (F9) after manually hiding rows if Excel has not refreshed. Delete TABLE ROWS, not individual cell contents.',
                        'Utilisez Calculer maintenant (F9) après un masquage manuel si nécessaire. Supprimez des LIGNES DU TABLEAU, pas seulement le contenu des cellules.')])
     summary.append([tr('Worksheet', 'Feuille'), tr('Measure', 'Mesure'), tr('Unit / currency', 'Unité / devise'),
@@ -33,6 +33,16 @@ def enhance(workbook):
         ('Material Entries', ('Quantity Received',), 'Unit'),
         ('Issuance and Returns', ('Approved Quantity', 'Quantity Issued', 'Quantity Returned', 'Net Issued Quantity'), 'Unit'),
         ('Bookkeeping', ('Net Quantity',), 'Frozen Unit'),
+        ('Material Reconciliation', (
+            'Approved Quantity',
+            'Quantity Issued',
+            'Quantity Returned',
+            'Net Issued Quantity',
+            'Verified Client Installed',
+            'Verified Microcom Used',
+            'Verified Retained',
+            'Unreconciled Quantity',
+        ), 'Unit'),
     ]
     for index, (title, measures, unit) in enumerate(specifications, 1):
         # Material Entries uses contextual translation, resolved by actual header.

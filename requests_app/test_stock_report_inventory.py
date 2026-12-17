@@ -86,9 +86,9 @@ class InventoryExportTests(TestCase):
         self.assertTrue(any('unit_price' not in query and 'currency' not in query for query in inventory_queries))
         self.assertNotIn('Bookkeeping', workbook.sheetnames)
 
-    @override_settings(STOCK_REPORT_EXPORT_MAX_ROWS=6)
+    @override_settings(STOCK_REPORT_EXPORT_MAX_ROWS=8)
     def test_inventory_uses_shared_detail_budget_at_boundary(self):
-        # Two request lines + two inventory rows + two reconciliation rows.
+        # Two request lines + two inventory + two physical + two outcome rows.
         self.export({'q': 'SEP-1'})
         Material.objects.create(category=self.cable.category, code='INV-OVER', name='One over limit')
         self.client.force_login(self.user)

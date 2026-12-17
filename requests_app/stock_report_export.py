@@ -1,9 +1,12 @@
 """Read-only Excel support. No stock, financial or document issuance services."""
 from zoneinfo import ZoneInfo
+from functools import wraps
 
 from django import forms
 from django.core.exceptions import ValidationError
 from django.db.models import Q
+from django.db import connection, transaction
+from django.http import HttpResponse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from openpyxl.styles import Alignment, Font, PatternFill
@@ -13,6 +16,31 @@ from .models import RequestMaterialItem, StockMovement
 from .stock_report_foundations import ExportBudget, configured_limit
 
 BUSINESS_ZONE = ZoneInfo("Africa/Kinshasa")
+
+
+def report_snapshot(view):
+    """One MVCC snapshot, without locks or writes, on the deployed PG backend.
+
+    A surrounding READ COMMITTED transaction cannot safely be upgraded after
+    authentication queries. Existing repeatable snapshots can be reused.
+    non_atomic_requests keeps ATOMIC_REQUESTS outside this endpoint.
+    """
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        if connection.vendor != 'postgresql':
+            return view(*args, **kwargs)
+        if connection.in_atomic_block:
+            with connection.cursor() as cursor:
+                cursor.execute("SELECT current_setting('transaction_isolation')")
+                isolation = cursor.fetchone()[0]
+            if isolation not in ('repeatable read', 'serializable'):
+                return HttpResponse(_('Material export requires an independent reporting snapshot.'), status=503)
+            return view(*args, **kwargs)
+        with transaction.atomic():
+            with connection.cursor() as cursor:
+                cursor.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
+            return view(*args, **kwargs)
+    return transaction.non_atomic_requests(wrapped)
 
 
 class ExportFilterForm(forms.Form):

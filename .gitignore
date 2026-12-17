@@ -11,3 +11,5 @@ staticfiles/
 
 # Local development and test evidence
 local_artifacts/
+
+/.venv/

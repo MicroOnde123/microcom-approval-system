@@ -3,6 +3,7 @@ from decimal import Decimal
 from io import BytesIO
 from types import SimpleNamespace
 from unittest import TestCase as OfflineTestCase
+from unittest import skipUnless
 from unittest.mock import patch
 from uuid import uuid4
 
@@ -119,6 +120,7 @@ class ReconciliationExportTests(TestCase):
         self.assertEqual(cable['out_ids'], str(movement.pk))
         self.assertIn('Repeated material lines', cable['status'])
 
+    @skipUnless(connection.vendor == 'postgresql', 'Receipt allocation uses PostgreSQL CTE/clock_timestamp and append-only guards')
     def test_verified_return_receipt_references_and_bad_links(self):
         from .material_outcomes import issue_receipt
         req = Request.objects.get(request_number='SEP-1')
@@ -140,10 +142,10 @@ class ReconciliationExportTests(TestCase):
         self.assertEqual(row[13], 1)
         self.assertEqual(ReturnReceiptLine.objects.get(movement=returned).quantity, 1)
 
-    @override_settings(STOCK_REPORT_EXPORT_MAX_ROWS=6)
+    @override_settings(STOCK_REPORT_EXPORT_MAX_ROWS=8)
     def test_reconciliation_detail_budget_exact_boundary(self):
-        self.export({'q': 'SEP-1'})  # 2 request + 2 inventory + 2 reconciliation.
-        with override_settings(STOCK_REPORT_EXPORT_MAX_ROWS=5):
+        self.export({'q': 'SEP-1'})  # 2 request + 2 inventory + 2 physical + 2 outcomes.
+        with override_settings(STOCK_REPORT_EXPORT_MAX_ROWS=7):
             from django.urls import reverse
             response = self.client.get(reverse('export_material_report_excel'), {'q': 'SEP-1'}, HTTP_HOST='127.0.0.1')
             self.assertEqual(response.status_code, 413)
