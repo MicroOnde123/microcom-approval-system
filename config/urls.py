@@ -1,7 +1,7 @@
 from requests_app import notification_views
 from django.contrib import admin
 from django.urls import path, include
-from core.views import dashboard
+from core.views import dashboard, open_seasonal_gift, claim_new_year_celebration
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib.auth import views as auth_views
@@ -56,6 +56,8 @@ urlpatterns = [
 
     # DASHBOARD
     path("", dashboard, name="dashboard"),
+    path("seasonal/gift/open/", open_seasonal_gift, name="open_seasonal_gift"),
+    path("seasonal/celebration/claim/", claim_new_year_celebration, name="claim_new_year_celebration"),
 
     # ADMIN
     path("admin/", admin.site.urls),

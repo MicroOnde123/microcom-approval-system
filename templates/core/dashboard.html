@@ -6,6 +6,7 @@
 {% block page_layout %}app-container--compact{% endblock %}
 
 {% block content %}
+{% if seasonal_theme %}<div class="dashboard-decoration" aria-hidden="true">{% if seasonal_theme == "new_year" %}<canvas class="new-year-fireworks"></canvas><div class="new-year-ribbons"></div><div class="seasonal-particles"></div>{% else %}<div class="christmas-ornaments dashboard-ornaments"><i></i><i></i><i></i><i></i></div><div class="christmas-tree christmas-tree--left"></div><div class="christmas-tree christmas-tree--right"></div><div class="christmas-motion" aria-hidden="true"></div><div class="seasonal-particles christmas-dashboard-sparkles"></div>{% endif %}</div>{% endif %}
 {% if show_drc_match_banner %}
     {% include "includes/drc_match_banner.html" %}
 {% endif %}
@@ -13,11 +14,9 @@
 <div class="page-header">
     <div>
         <h1>{% trans "Dashboard" %}</h1>
-        <p class="muted">
-            {% blocktrans with user_name=request.user.full_name|default:request.user.username %}
-                Welcome, {{ user_name }}.
-            {% endblocktrans %}
-        </p>
+        {% if seasonal_theme %}
+        <div class="seasonal-welcome"{% if seasonal_theme == "new_year" %} data-celebration-url="{% url 'claim_new_year_celebration' %}" data-celebrated="{{ dashboard_celebrated|yesno:'true,false' }}"{% endif %}><div class="seasonal-particles" aria-hidden="true"></div>{% if seasonal_theme == "new_year" %}<div class="new-year-welcome-copy">{% endif %}<strong>{% if request.LANGUAGE_CODE == "fr" %}Bonjour, {{ seasonal_first_name }} !{% else %}Hello, {{ seasonal_first_name }}!{% endif %}</strong><p>{% if request.LANGUAGE_CODE == "fr" %}{% if seasonal_theme == "christmas" %}Que cette saison vous apporte paix, joie et de précieux moments avec vos proches.{% else %}Nous vous souhaitons une année de paix, d’espoir et de belles possibilités.{% endif %}{% else %}{% if seasonal_theme == "christmas" %}May this season bring you peace, joy and precious moments with those close to you.{% else %}We wish you a year of peace, hope and rewarding possibilities.{% endif %}{% endif %}</p>{% if seasonal_theme == "new_year" %}</div><div class="new-year-banner-year">{{ seasonal_year }}</div>{% endif %}</div>
+        {% else %}<p class="muted">{% blocktrans with user_name=request.user.full_name|default:request.user.username %}Welcome, {{ user_name }}.{% endblocktrans %}</p>{% endif %}
     </div>
 </div>
 
@@ -60,4 +59,11 @@
         {% trans "The approval workflow engine and login system are active." %}
     </div>
 </div>
+{% if gift_word %}
+<div class="gift-widget" data-open-url="{% url 'open_seasonal_gift' %}" data-opened="{{ gift_opened|yesno:'true,false' }}">
+    <button type="button" class="gift-trigger{% if gift_opened %} gift-trigger--opened{% endif %}" aria-haspopup="dialog" aria-controls="gift-dialog"><span class="gift-art" aria-hidden="true"><span class="gift-art-lid"><i></i></span><span class="gift-art-base"><i></i></span></span><span>{% if request.LANGUAGE_CODE == "fr" %}Une surprise vous attend — Cliquez pour découvrir{% else %}A surprise awaits — Click to discover{% endif %}</span></button>
+    <dialog id="gift-dialog" class="gift-dialog" aria-labelledby="gift-title"><div class="gift-sparkles" aria-hidden="true"></div><button type="button" class="gift-close" aria-label="{% if request.LANGUAGE_CODE == 'fr' %}Fermer{% else %}Close{% endif %}">×</button><p class="gift-eyebrow">{% if request.LANGUAGE_CODE == "fr" %}Un mot pour vous{% else %}A word for you{% endif %}</p><h2 id="gift-title">{{ gift_word }}</h2><p>{{ request.user.full_name|default:request.user.username }}, {% if request.LANGUAGE_CODE == "fr" %}{% if seasonal_theme == "christmas" %}nous apprécions votre présence et votre engagement dans notre communauté. {% else %}nous vous souhaitons confiance et inspiration pour l’année à venir. {% endif %}{{ gift_message }}{% else %}{% if seasonal_theme == "christmas" %}we appreciate your presence and dedication to our community. {% else %}we wish you confidence and inspiration for the year ahead. {% endif %}{{ gift_message }}{% endif %}</p></dialog>
+    <form class="gift-token" hidden>{% csrf_token %}</form>
+</div>
+{% endif %}
 {% endblock %}

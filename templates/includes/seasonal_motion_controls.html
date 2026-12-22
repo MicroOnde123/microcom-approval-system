@@ -1,0 +1,8 @@
+<div class="seasonal-motion-controls" hidden
+  data-paused="{% if request.LANGUAGE_CODE == 'fr' %}Animations en pause{% else %}Animations paused{% endif %}"
+  data-running="{% if request.LANGUAGE_CODE == 'fr' %}Animations reprises{% else %}Animations resumed{% endif %}"
+  data-pause="{% if request.LANGUAGE_CODE == 'fr' %}Mettre en pause les animations{% else %}Pause animations{% endif %}"
+  data-resume="{% if request.LANGUAGE_CODE == 'fr' %}Reprendre les animations{% else %}Resume animations{% endif %}">
+  <button type="button" class="seasonal-motion-pause" aria-pressed="false"></button>
+  <span class="seasonal-motion-status" aria-live="polite"></span>
+</div>

@@ -90,6 +90,7 @@ TEMPLATES = [
 
                 'requests_app.context_processors.pending_approval_count',
                 'core.context_processors.drc_match_banner',
+                'core.context_processors.seasonal_appearance',
             ],
         },
     },

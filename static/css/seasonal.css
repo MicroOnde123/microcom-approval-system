@@ -1,0 +1,266 @@
+
+.seasonal { --gold:#f0cf88; }
+.seasonal .navbar { position:relative; overflow:hidden; }
+.seasonal-lights { position:absolute; inset:0 0 auto; height:9px; pointer-events:none; z-index:2; background:radial-gradient(ellipse at center,#fff1ba 0 2px,#e8aa49 3px,transparent 7px) 0 0/38px 9px repeat-x; animation:seasonal-glow 3s ease-in-out infinite alternate; }
+
+
+.seasonal-scene { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:-1; }
+.seasonal--christmas:has(.auth-container) { background:radial-gradient(ellipse at 20% 15%,#28564e,#082a2c 55%,#061b28); }
+.seasonal--new_year:has(.auth-container) { background:radial-gradient(ellipse at 50% 5%,#33466d,#111b34 60%,#080f20); }
+.seasonal .auth-container { position:relative; margin:12vh auto 3rem; max-width:calc(100% - 32px); box-sizing:border-box; border:1px solid #e7d7ae; box-shadow:0 20px 65px #0007; }
+.seasonal-greeting { text-align:center; color:#31534d; font-size:14px; font-weight:700; letter-spacing:.04em; margin:0 0 20px; animation:seasonal-glow 3.5s ease-in-out infinite alternate; }
+.seasonal--new_year .seasonal-greeting { color:#80602b; }
+.seasonal-welcome { position:relative; overflow:hidden; isolation:isolate; padding:24px; margin-bottom:24px; color:#fff; border-radius:12px; background:linear-gradient(110deg,#123f39,#29665a); }
+.seasonal--new_year .seasonal-welcome { background:linear-gradient(110deg,#101e3a,#35496c); color:#fbe9b9; }
+.seasonal-welcome strong { position:relative; z-index:1; font-size:1.12rem; }
+.seasonal-particles { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.seasonal-particle { position:absolute; top:-12px; left:var(--x); width:var(--size); height:var(--size); border-radius:50%; background:#fff; opacity:.75; animation:seasonal-fall var(--duration) linear var(--delay) infinite; }
+.seasonal--new_year .seasonal-particle { background:#f6d68e; box-shadow:0 0 8px #f3c56d; }
+.seasonal-illustration { position:absolute; bottom:2%; right:7%; width:180px; height:240px; opacity:.6; background:linear-gradient(150deg,transparent 40%,#e7c778 41% 42%,transparent 43%),linear-gradient(210deg,transparent 40%,#e7c778 41% 42%,transparent 43%),linear-gradient(150deg,transparent 34%,#337261 35% 64%,transparent 65%),linear-gradient(210deg,transparent 34%,#337261 35% 64%,transparent 65%); clip-path:polygon(50% 0,100% 90%,58% 90%,58% 100%,42% 100%,42% 90%,0 90%); animation:seasonal-sway 6s ease-in-out infinite alternate; }
+.seasonal--new_year .seasonal-illustration { bottom:auto; top:14%; height:180px; border:1px solid #d7b979; border-radius:50%; clip-path:none; background:repeating-conic-gradient(from 0deg,transparent 0 19deg,#e4c17a 20deg 21deg,transparent 22deg 40deg); animation:seasonal-spin 18s linear infinite; }
+@keyframes seasonal-fall { to { transform:translate3d(18px,110vh,0); } }
+.seasonal-welcome .seasonal-particle { animation-name:seasonal-banner-fall; }
+@keyframes seasonal-banner-fall { to { transform:translate3d(15px,110px,0); } }
+@keyframes seasonal-glow { from { opacity:.72; } to { opacity:1; } }
+@keyframes seasonal-sway { to { transform:rotate(3deg); } }
+@keyframes seasonal-spin { to { transform:rotate(360deg); } }
+@media(max-width:600px) { .seasonal-illustration { right:-65px; opacity:.3; } .seasonal .auth-container { margin-top:9vh; } }
+@media(prefers-reduced-motion:reduce) { .seasonal-lights, .seasonal-greeting, .seasonal-illustration, .seasonal-particle, .seasonal-confetti { animation:none !important; } .seasonal-particles { display:none; } }
+@media print { .seasonal-lights,.seasonal-scene,.seasonal-welcome { display:none !important; } }
+
+.seasonal-confetti { position:absolute; pointer-events:none; top:-12px; left:var(--x); width:5px; height:10px; background:#f5d68d; animation:seasonal-confetti-fall 2.5s ease-in var(--delay) 1 both; }
+@keyframes seasonal-confetti-fall { to { transform:translate3d(20px,120px,0) rotate(360deg); opacity:0; } }
+@media(prefers-reduced-motion:reduce) { .seasonal-confetti { display:none; } }
+
+.gift-widget { position:fixed; right:20px; bottom:20px; z-index:100; }
+.gift-trigger { display:flex; align-items:center; gap:10px; border:1px solid #d3b774; border-radius:50px; padding:10px 18px; color:#fff; background:#123d6b; box-shadow:0 6px 20px #0004; cursor:pointer; font-weight:bold; }
+.gift-trigger:focus-visible,.gift-close:focus-visible { outline:3px solid #e8aa49; outline-offset:3px; }
+.gift-box { position:relative; display:block; width:28px; height:22px; background:linear-gradient(90deg,#a92c3d 41%,#f3d487 42% 58%,#a92c3d 59%); border-radius:3px; animation:gift-bob 2.5s ease-in-out infinite; }
+.gift-lid { position:absolute; width:32px; height:7px; top:-5px; left:-2px; border-radius:2px; background:#ce4853; transform-origin:0 100%; transition:transform .45s ease; }
+.gift-lid:before { content:""; position:absolute; left:10px; bottom:6px; width:10px; height:7px; border:2px solid #f3d487; border-radius:50%; }
+.gift-trigger--opened .gift-box { animation:none; }
+.gift-trigger--opening .gift-lid { transform:translate(-5px,-10px) rotate(-28deg); }
+.gift-dialog { position:fixed; margin:auto; width:min(390px,calc(100% - 32px)); box-sizing:border-box; border:1px solid #d7bc80; border-radius:18px; padding:40px 28px 32px; text-align:center; color:#172d35; background:#fffdf7; box-shadow:0 20px 80px #0006; overflow:hidden; }
+.gift-dialog::backdrop { background:#081c2ab8; }
+.gift-dialog h2 { color:#98712d; font-size:2rem; margin:8px 0 18px; }
+.gift-dialog p { line-height:1.6; }
+.gift-eyebrow { color:#51646b; text-transform:uppercase; letter-spacing:.12em; font-size:.75rem; }
+.gift-close { position:absolute; right:12px; top:8px; border:0; background:transparent; color:#233c49; font-size:28px; cursor:pointer; }
+.gift-sparkles { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.gift-sparkles i { position:absolute; left:var(--x); top:-10px; width:6px; height:10px; background:#d4ad57; animation:gift-fall 1.8s ease-in var(--delay) both; }
+@keyframes gift-bob { 0%,80%,100% { transform:rotate(0); } 85% { transform:rotate(-8deg); } 92% { transform:rotate(8deg); } }
+@keyframes gift-fall { to { transform:translate(20px,300px) rotate(300deg); opacity:0; } }
+@media(max-width:600px) { .gift-widget { right:10px; bottom:10px; } .gift-trigger { font-size:12px; padding:9px 12px; } }
+@media(prefers-reduced-motion:reduce) { .gift-box,.gift-sparkles i { animation:none !important; } .gift-lid { transition:none; } }
+@media print { .gift-widget { display:none !important; } }
+
+/* Decorative scenes are isolated from the application controls. */
+.seasonal:has(.auth-container) { isolation:isolate; }
+.seasonal-scene { z-index:0; }
+.seasonal .auth-container { z-index:1; }
+.seasonal--christmas .navbar::after { content:""; position:absolute; pointer-events:none; right:0; top:0; width:min(24vw,230px); height:42px; background:url(../images/seasonal-pine.svg) center top / 100% auto no-repeat; opacity:.75; }
+.seasonal--christmas .seasonal-illustration { clip-path:none; width:220px; height:340px; background:url(../images/seasonal-tree.svg) center bottom / contain no-repeat; }
+.seasonal--christmas .dashboard-decoration { position:fixed; pointer-events:none; z-index:-1; bottom:0; right:0; width:230px; height:350px; background:url(../images/seasonal-tree.svg) center bottom / contain no-repeat; opacity:.32; animation:seasonal-sway 7s ease-in-out infinite alternate; }
+.seasonal--new_year .seasonal-lights { height:5px; background:linear-gradient(90deg,transparent,#e8c16c,#fff0c6,#e8c16c,transparent); background-size:220px 100%; animation:light-trail 5s linear infinite; }
+.seasonal--new_year .seasonal-illustration { display:none; }
+.seasonal--new_year .gift-box { background:linear-gradient(90deg,#c79a43 41%,#fff0b5 42% 58%,#c79a43 59%); }
+.seasonal--new_year .gift-lid { background:#e6c475; }
+.seasonal-firework { position:absolute; width:180px; height:180px; border-radius:50%; background:repeating-conic-gradient(from 0deg,transparent 0deg 10deg,#e8c77e 11deg 12deg,transparent 13deg 22deg); -webkit-mask:radial-gradient(circle,transparent 0 28%,#000 31% 48%,transparent 51%); mask:radial-gradient(circle,transparent 0 28%,#000 31% 48%,transparent 51%); animation:firework-bloom 6s ease-out infinite; }
+.firework-one { top:12%; left:10%; } .firework-two { top:30%; right:8%; animation-delay:-3s; transform:scale(.6); }
+.dashboard-decoration { position:fixed; inset:0; pointer-events:none; z-index:-1; overflow:hidden; }
+.seasonal-year { position:absolute; bottom:8%; right:8%; font-size:clamp(70px,14vw,180px); letter-spacing:.08em; font-weight:bold; color:#e3c681; opacity:.35; animation:year-shimmer 5s ease-in-out infinite alternate; }
+@keyframes light-trail { to { background-position:220px 0; } }
+@keyframes firework-bloom { 0%,15% { opacity:0; transform:scale(.3); } 30% { opacity:.55; } 80%,100% { opacity:0; transform:scale(1.2); } }
+@keyframes year-shimmer { from { opacity:.2; transform:translateY(4px); } to { opacity:.5; transform:translateY(-4px); } }
+@media(prefers-reduced-motion:reduce) { .seasonal-firework,.seasonal-year,.seasonal--christmas .dashboard-decoration { animation:none !important; } }
+@media print { .dashboard-decoration { display:none !important; } }
+
+/* Christmas visual rework: artwork and independent motion layers. */
+.seasonal--christmas .seasonal-scene { position:fixed; inset:0; z-index:0; overflow:hidden; }
+.seasonal--christmas .seasonal-illustration { display:none; }
+.seasonal--christmas .auth-container { margin: max(12vh,85px) auto 40px; background:rgba(255,254,248,.97); border:1px solid #dcc695; box-shadow:0 24px 80px #0009,0 0 0 6px #ffffff12; }
+.seasonal--christmas .auth-container h2 { color:#174b43; }
+.seasonal--christmas .auth-container button { background:#154d42; }
+.seasonal--christmas .seasonal-greeting { color:#8b2632; letter-spacing:.07em; }
+.christmas-ornaments { position:absolute; top:0; left:0; right:0; height:150px; pointer-events:none; }
+.christmas-ornaments i { position:absolute; width:24px; height:28px; border-radius:50%; top:55px; left:17%; background:radial-gradient(circle at 32% 25%,#fff0c8,#bc2334 24%,#670d20 75%); box-shadow:0 4px 9px #0007; transform-origin:50% -55px; animation:ornament-sway 4s ease-in-out infinite alternate; }
+.christmas-ornaments i::before { content:""; position:absolute; width:1px; height:55px; left:50%; bottom:100%; background:#e4c47e; }
+.christmas-ornaments i:nth-child(2) { left:25%; top:80px; width:19px; height:22px; background:radial-gradient(circle at 30% 25%,#fffbe0,#d7aa56 35%,#775020); animation-delay:-1s; }
+.christmas-ornaments i:nth-child(3) { left:75%; top:68px; animation-delay:-2s; }
+.christmas-ornaments i:nth-child(4) { left:84%; top:95px; width:18px; height:21px; background:radial-gradient(circle at 30% 25%,#fffbe0,#d7aa56 35%,#775020); animation-delay:-3s; }
+.christmas-fairy-lights { position:absolute; top:8px; left:0; width:100%; height:20px; display:flex; justify-content:space-around; pointer-events:none; }
+.christmas-fairy-lights i { width:5px; height:5px; border-radius:50%; background:#fff3bf; box-shadow:0 0 5px 2px #ffc56e; animation:fairy-glow 2.8s ease-in-out infinite alternate; animation-delay:calc(var(--n) * -.19s); }
+.christmas-bokeh i { position:absolute; width:16px; height:16px; border-radius:50%; background:#ffd789; filter:blur(4px); opacity:.3; animation:bokeh-drift 8s ease-in-out infinite alternate; }
+.christmas-bokeh i:nth-child(1){left:13%;top:35%}.christmas-bokeh i:nth-child(2){left:25%;top:70%;animation-delay:-2s}.christmas-bokeh i:nth-child(3){left:77%;top:20%;animation-delay:-3s}.christmas-bokeh i:nth-child(4){left:90%;top:55%;animation-delay:-5s}.christmas-bokeh i:nth-child(5){left:5%;top:77%;animation-delay:-1s}.christmas-bokeh i:nth-child(6){left:65%;top:85%;animation-delay:-4s}
+.seasonal--christmas .seasonal-particle { box-shadow:0 0 4px #e3f6ff; }
+.christmas-nav-garland { position:absolute; right:0; top:0; width:280px; height:38px; background:url(../images/seasonal-pine.svg) center top / 100% auto no-repeat; pointer-events:none; opacity:.8; }
+.seasonal--christmas .navbar::after { display:none; }
+.seasonal--christmas .navbar { overflow:hidden; }
+.seasonal--christmas .page { position:relative; z-index:1; }
+.seasonal--christmas .dashboard-decoration { position:fixed; inset:0; width:auto; height:auto; background:none; opacity:1; animation:none; z-index:-1; overflow:hidden; }
+.christmas-ground { position:absolute; bottom:0; width:100%; height:10vh; background:linear-gradient(to bottom,transparent,#e6f0ec); opacity:.75; }
+.christmas-tree { position:absolute; bottom:0; width:clamp(125px,16vw,245px); height:min(42vh,345px); background:url(../images/christmas-tree-v2.webp) bottom center / contain no-repeat; }
+.christmas-tree--left { left:0; }.christmas-tree--right { right:0; transform:scaleX(-1); }
+.christmas-dashboard-snow { position:absolute; inset:0; }
+.seasonal--christmas .seasonal-welcome { border:1px solid #c7aa69; background:linear-gradient(110deg,#163f36,#1e5b4b 70%,#284e3e); box-shadow:0 6px 20px #123b3526; }
+.seasonal--christmas .seasonal-welcome strong { font-size:1.25rem; color:#fff2d4; }
+.seasonal--christmas .seasonal-welcome p { margin:8px 0 0; position:relative; z-index:1; line-height:1.5; }
+.gift-trigger { display:flex; flex-direction:column; gap:4px; padding:5px; color:#123d6b; background:transparent; border:0; box-shadow:none; font-size:12px; text-align:center; }
+.gift-trigger > span:last-child { background:#fffdf7; border:1px solid #dcc891; border-radius:20px; padding:6px 11px; box-shadow:0 3px 12px #0003; }
+.gift-art { display:block; position:relative; width:80px; height:82px; filter:drop-shadow(0 0 10px #e6bd6a99); animation:gift-float 3s ease-in-out infinite; }
+.gift-art-base { position:absolute; left:8px; right:8px; bottom:2px; height:52px; border-radius:5px; background:linear-gradient(110deg,#781126,#c42d3b 35%,#a71930 70%,#650d20); box-shadow:inset 0 0 0 1px #eaa9a433,0 7px 14px #0004; }
+.gift-art-base i { position:absolute; left:42%; width:16%; height:100%; background:linear-gradient(90deg,#b8863f,#ffeba8,#b8863f); }
+.gift-art-lid { position:absolute; z-index:1; left:3px; right:3px; bottom:50px; height:14px; border-radius:4px; background:linear-gradient(#db4650,#891529); transform-origin:0 80%; transition:transform .5s ease; }
+.gift-art-lid i { position:absolute; left:40%; bottom:12px; width:18%; height:15px; border:4px solid #e8cb7e; border-radius:80% 20% 80% 20%; transform:rotate(45deg); }
+.gift-trigger--opening .gift-art-lid { transform:translate(-8px,-18px) rotate(-32deg); }
+.gift-trigger--opened .gift-art { animation:none; }
+.seasonal--new_year .gift-art-base { background:linear-gradient(110deg,#947039,#e6c77e,#a57632); }
+.seasonal--new_year .gift-art-lid { background:linear-gradient(#f7df9b,#aa7e32); }
+.gift-dialog { background:linear-gradient(145deg,#fffdf7,#f6efd9); border:2px solid #d4b473; }
+@keyframes ornament-sway { from { transform:rotate(-6deg); } to { transform:rotate(6deg); } }
+@keyframes fairy-glow { from { opacity:.45; box-shadow:0 0 2px #f7c676; } to { opacity:1; box-shadow:0 0 9px 3px #ffdb91; } }
+@keyframes bokeh-drift { to { transform:translate(12px,-24px) scale(1.2); opacity:.55; } }
+@keyframes gift-float { 0%,100% { transform:translateY(0) rotate(-2deg); } 50% { transform:translateY(-7px) rotate(2deg); } }
+@media(max-width:600px) { .seasonal--christmas:has(.auth-container){background-position:center} .christmas-tree{width:120px;height:200px;opacity:.65}.gift-art{width:62px;height:64px}.gift-art-base{height:38px}.gift-art-lid{bottom:37px}.christmas-nav-garland{width:130px;opacity:.5}.christmas-ornaments i{opacity:.7} }
+@media(prefers-reduced-motion:reduce) { .christmas-ornaments i,.christmas-fairy-lights i,.christmas-bokeh i,.gift-art { animation:none !important; } .gift-art-lid { transition:none; } }
+@media print { .christmas-nav-garland,.dashboard-decoration { display:none !important; } }
+
+/* Keep navigation decoration within the top edge and avoid gradient tiling. */
+.christmas-nav-garland { width:210px; height:10px; overflow:hidden; }
+.christmas-dashboard-snow .seasonal-particle { background:#9bb9bd; box-shadow:0 0 3px #ffffff; opacity:.8; }
+.seasonal--new_year:has(.auth-container) { min-height:100vh; background:radial-gradient(ellipse at 50% 5%,#33466d,#111b34 60%,#080f20) center / cover no-repeat fixed; }
+
+@media(max-width:600px) { .gift-widget { position:static; display:flex; justify-content:flex-end; margin-top:18px; } }
+
+/* Full-viewport Christmas composition. */
+.seasonal--christmas:has(.auth-container) { min-height:100vh; margin:0; padding:24px; box-sizing:border-box; display:flex; justify-content:center; align-items:center; background-position:center; background-size:cover; }
+.seasonal--christmas .auth-container { flex:0 1 430px; width:430px; max-width:100%; margin:0 auto; padding:36px; border:1px solid #e3c98d; background:rgba(249,252,247,.86); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); box-shadow:0 24px 75px #0009,0 0 0 5px #efdca024; }
+.seasonal--christmas .seasonal-greeting { font-family:Georgia,serif; font-size:17px; letter-spacing:.06em; color:#7e2630; }
+.christmas-motion { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.tree-light { position:absolute; left:var(--x); top:var(--y); width:6px; height:6px; border-radius:50%; background:#fff5c4; box-shadow:0 0 7px 3px #ffd179; animation:tree-light-glow 2.4s ease-in-out var(--d) infinite alternate; }
+.lantern-glow { position:absolute; left:var(--x); bottom:4%; width:54px; height:70px; transform:translateX(-50%); background:radial-gradient(ellipse,#ffcf73aa 0,transparent 70%); filter:blur(5px); animation:lantern-flicker 2.2s ease-in-out var(--d) infinite alternate; }
+.seasonal--christmas .seasonal-particle { background:#f9ffff; opacity:.9; box-shadow:0 0 5px #bedfeb; }
+.christmas-dashboard-snow .seasonal-particle { background:#fff; box-shadow:0 0 3px #739caf; }
+.christmas-nav-garland { left:0; right:0; width:100%; height:12px; background:url(../images/seasonal-pine.svg) center top / 200px auto repeat-x; opacity:.9; overflow:hidden; }
+.christmas-nav-garland .christmas-fairy-lights { top:4px; }
+.seasonal--christmas .navbar { z-index:3; }
+.christmas-tree { width:clamp(190px,22vw,350px); height:55vh; max-height:620px; }
+.christmas-ground { height:18vh; background:linear-gradient(transparent,#e5f3f9a8); opacity:1; }
+.dashboard-ornaments { top:65px; height:130px; }
+.dashboard-ornaments i { left:4%; }.dashboard-ornaments i:nth-child(2) { left:12%; }.dashboard-ornaments i:nth-child(3) { left:88%; }.dashboard-ornaments i:nth-child(4) { left:96%; }
+.seasonal--christmas .seasonal-welcome { overflow:hidden; background:linear-gradient(112deg,#123e35,#225c4b 65%,#173c33); border:1px solid #cfb579; }
+.seasonal--christmas .seasonal-welcome::before { content:""; position:absolute; top:0; right:0; width:160px; height:30px; opacity:.55; background:url(../images/seasonal-pine.svg) center top / contain no-repeat; pointer-events:none; }
+.seasonal--christmas .seasonal-welcome::after { content:""; position:absolute; right:18px; bottom:12px; width:6px; height:6px; border-radius:50%; background:#ffeda9; box-shadow:0 0 12px 4px #e2bd69; animation:tree-light-glow 2.5s ease-in-out infinite alternate; }
+.seasonal--christmas .seasonal-welcome strong { font-family:Georgia,serif; letter-spacing:.02em; }
+.seasonal--christmas .gift-trigger > span:last-child { color:#fff; background:#12473c; border:1px solid #d3b471; box-shadow:0 3px 14px #123b3d66; }
+.seasonal--christmas .gift-art { filter:drop-shadow(0 0 14px #e6aa39dd); }
+@keyframes tree-light-glow { from { opacity:.35; transform:scale(.8); } to { opacity:1; transform:scale(1.25); } }
+@keyframes lantern-flicker { 0%,100% { opacity:.5; } 35% { opacity:.9; } 70% { opacity:.65; } }
+@media(max-width:600px) { .seasonal--christmas:has(.auth-container) { padding:18px; } .seasonal--christmas .auth-container { padding:26px; } .christmas-tree { width:155px; height:30vh; opacity:.68; } .dashboard-ornaments { display:none; } }
+@media(prefers-reduced-motion:reduce) { .tree-light,.lantern-glow,.seasonal--christmas .seasonal-welcome::after { animation:none !important; } }
+
+/* User motion controls affect seasonal decorations only. */
+.seasonal-motion-controls { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.seasonal-motion-controls[hidden],.seasonal-motion-controls button[hidden] { display:none; }
+.seasonal-motion-controls button { border:1px solid #d8c18b; border-radius:6px; background:#fff; color:#173c58; padding:6px 9px; font:600 12px Arial,sans-serif; width:auto; cursor:pointer; }
+.seasonal-motion-controls button:focus-visible { outline:3px solid #f2c66d; outline-offset:2px; }
+.seasonal-motion-status { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.auth-container .seasonal-motion-controls { justify-content:center; margin-top:18px; }
+.seasonal-motion-off :is(.seasonal-lights,.seasonal-greeting,.seasonal-illustration,.seasonal-particle,.seasonal-confetti,.seasonal-firework,.seasonal-year,.christmas-ornaments i,.christmas-fairy-lights i,.christmas-bokeh i,.gift-art,.gift-sparkles i,.tree-light,.lantern-glow),
+.seasonal[data-motion-policy="disabled"] :is(.seasonal-lights,.seasonal-greeting,.seasonal-illustration,.seasonal-particle,.seasonal-confetti,.seasonal-firework,.seasonal-year,.christmas-ornaments i,.christmas-fairy-lights i,.christmas-bokeh i,.gift-art,.gift-sparkles i,.tree-light,.lantern-glow) { animation:none !important; }
+.seasonal-motion-off .seasonal-welcome::after,.seasonal[data-motion-policy="disabled"] .seasonal-welcome::after { animation:none !important; }
+.seasonal-motion-off .gift-art-lid,.seasonal[data-motion-policy="disabled"] .gift-art-lid { transition:none !important; }
+@media(prefers-reduced-motion:reduce) {
+  .seasonal-motion-gentle :is(.seasonal-lights,.christmas-fairy-lights i,.tree-light,.lantern-glow) { animation:seasonal-gentle-light 6s ease-in-out infinite alternate !important; }
+  .seasonal-motion-gentle .seasonal-welcome::after { animation:seasonal-gentle-light 6s ease-in-out infinite alternate !important; }
+  .seasonal-motion-full .seasonal-particles { display:block !important; }
+  .seasonal-motion-full .seasonal-lights { animation:seasonal-glow 3s ease-in-out infinite alternate !important; }
+  .seasonal--new_year.seasonal-motion-full .seasonal-lights { animation:light-trail 5s linear infinite !important; }
+  .seasonal-motion-full .seasonal-greeting { animation:seasonal-glow 3.5s ease-in-out infinite alternate !important; }
+  .seasonal-motion-full .seasonal-particle { animation:seasonal-fall var(--duration) linear var(--delay) infinite !important; }
+  .seasonal-motion-full .seasonal-welcome .seasonal-particle { animation-name:seasonal-banner-fall !important; }
+  .seasonal-motion-full .seasonal-confetti { display:block; animation:seasonal-confetti-fall 2.5s ease-in var(--delay) 1 both !important; }
+  .seasonal-motion-full .seasonal-firework { animation:firework-bloom 6s ease-out infinite !important; }
+  .seasonal-motion-full .firework-two { animation-delay:-3s !important; }
+  .seasonal-motion-full .seasonal-year { animation:year-shimmer 5s ease-in-out infinite alternate !important; }
+  .seasonal-motion-full .christmas-ornaments i { animation:ornament-sway 4s ease-in-out infinite alternate !important; }
+  .seasonal-motion-full .christmas-fairy-lights i { animation:fairy-glow 2.8s ease-in-out calc(var(--n) * -.19s) infinite alternate !important; }
+  .seasonal-motion-full .christmas-bokeh i { animation:bokeh-drift 8s ease-in-out infinite alternate !important; }
+  .seasonal-motion-full .tree-light { animation:tree-light-glow 2.4s ease-in-out var(--d) infinite alternate !important; }
+  .seasonal-motion-full .lantern-glow { animation:lantern-flicker 2.2s ease-in-out var(--d) infinite alternate !important; }
+  .seasonal-motion-full .seasonal-welcome::after { animation:tree-light-glow 2.5s ease-in-out infinite alternate !important; }
+  .seasonal-motion-full .gift-art { animation:gift-float 3s ease-in-out infinite !important; }
+  .seasonal-motion-full .gift-trigger--opened .gift-art { animation:none !important; }
+  .seasonal-motion-full .gift-art-lid { transition:transform .5s ease !important; }
+  .seasonal-motion-full .gift-sparkles i { animation:gift-fall 1.8s ease-in var(--delay) both !important; }
+}
+@keyframes seasonal-gentle-light { from { opacity:.8; } to { opacity:1; } }
+@media print { .seasonal-motion-controls { display:none !important; } }
+
+.seasonal .seasonal-motion-controls button { background:#fff; color:#173c58; }
+
+/* Tropical Christmas: warm artwork and upward-floating gold particles. */
+.seasonal--christmas:has(.auth-container) { background:#123c30 url(../images/christmas-tropical-login.webp) center / cover no-repeat fixed; }
+.seasonal--christmas:not(:has(.auth-container)) { background:#dde8d5 url(../images/christmas-tropical-dashboard.webp) center / cover no-repeat fixed; }
+.seasonal--christmas .seasonal-particle { top:auto; bottom:-12px; background:#e8bc61; box-shadow:0 0 7px #d49e3d; opacity:.8; animation-name:tropical-sparkle-rise; }
+.seasonal--christmas .seasonal-welcome .seasonal-particle { animation-name:tropical-banner-rise; }
+.seasonal--christmas.seasonal-motion-full .seasonal-particle { animation-name:tropical-sparkle-rise !important; }
+.seasonal--christmas.seasonal-motion-full .seasonal-welcome .seasonal-particle { animation-name:tropical-banner-rise !important; }
+@keyframes tropical-sparkle-rise { to { transform:translate3d(22px,-110vh,0); } }
+@keyframes tropical-banner-rise { to { transform:translate3d(14px,-120px,0); } }
+
+/* Distinct gift dock, inside the dashboard rather than over other controls. */
+.gift-widget { position:relative; right:auto; bottom:auto; display:flex; justify-content:flex-end; margin:24px 0 0; z-index:2; }
+.gift-trigger { display:flex; flex-direction:row; align-items:center; gap:14px; width:min(100%,390px); padding:14px 18px; color:#fff; text-align:left; border:2px solid #e8cc8d; border-radius:16px; background:#145044; box-shadow:0 8px 24px #163b3650; cursor:pointer; }
+.gift-trigger:hover { filter:brightness(1.08); }
+.gift-trigger > span:last-child,.seasonal--christmas .gift-trigger > span:last-child { flex:1; padding:0; border:0; background:transparent; color:#fff; box-shadow:none; border-radius:0; font-size:14px; line-height:1.35; }
+.gift-art { flex:none; width:98px; height:96px; }
+.gift-art-base { height:64px; } .gift-art-lid { bottom:62px; }
+.seasonal--new_year .gift-trigger { background:#142849; box-shadow:0 8px 24px #08132670; }
+.seasonal--new_year .gift-art-base { background:linear-gradient(110deg,#8f6120,#f6dc8a 40%,#b98230 75%,#6c491e); }
+.seasonal--new_year .gift-art-base i { background:linear-gradient(90deg,#18284c,#324e7f,#18284c); }
+.seasonal--new_year .gift-art-lid { background:linear-gradient(#ffe6a1,#ae7b2b); }
+.gift-dialog[open] { animation:gift-reveal .45s ease-out both; }
+@keyframes gift-reveal { from { opacity:0; transform:translateY(12px) scale(.96); } to { opacity:1; transform:none; } }
+.seasonal-motion-off .gift-dialog[open],.seasonal[data-motion-policy="disabled"] .gift-dialog[open] { animation:none !important; }
+@media(prefers-reduced-motion:reduce) { .seasonal:not(.seasonal-motion-full) .gift-dialog[open] { animation:none; } }
+@media(max-width:600px) { .gift-widget { margin-top:18px; } .gift-trigger { width:100%; } .gift-art { width:78px; height:78px; } .gift-art-base { height:50px; } .gift-art-lid { bottom:48px; } }
+/* New Year artwork is independent of the Christmas scene. */
+.seasonal--new_year:has(.auth-container) { min-height:100vh; margin:0; padding:24px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; }
+.seasonal--new_year .auth-container { flex:0 1 430px; width:430px; max-width:100%; margin:0 auto; padding:36px; border:1px solid #e3c98d; background:rgba(249,250,249,.9); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); box-shadow:0 24px 75px #0009,0 0 0 5px #efdca024; }
+.seasonal--new_year .seasonal-greeting { font-family:Georgia,serif; font-size:17px; color:#765523; letter-spacing:.05em; }
+.seasonal--new_year .page { position:relative; z-index:1; }
+.seasonal--new_year .navbar { position:relative; z-index:3; }
+.seasonal--new_year .dashboard-decoration { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+.new-year-fireworks { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.new-year-ribbons { position:absolute; inset:0; pointer-events:none; opacity:.5; background:radial-gradient(ellipse 95% 30% at 15% 90%,transparent 69%,#e4be7770 70%,transparent 71%),radial-gradient(ellipse 80% 34% at 90% 12%,transparent 68%,#e3be7860 69%,transparent 70%); animation:ribbon-flow 14s ease-in-out infinite alternate; }
+.seasonal--new_year .seasonal-year { right:4%; bottom:5%; font:700 clamp(70px,12vw,170px) Georgia,serif; color:#f4d99f; text-shadow:0 0 26px #dca64d66; }
+.seasonal--new_year .seasonal-welcome { border:1px solid #ccb079; background:linear-gradient(110deg,#111f3b,#32496b); }
+.new-year-banner-year { position:absolute; right:20px; bottom:4px; font:700 clamp(40px,6vw,78px) Georgia,serif; color:#f6dfad; opacity:.2; pointer-events:none; animation:year-shimmer 5s ease-in-out infinite alternate; }
+@keyframes ribbon-flow { from { transform:translateX(-12px); opacity:.3; } to { transform:translateX(12px); opacity:.65; } }
+.seasonal-motion-off :is(.new-year-ribbons,.new-year-banner-year),.seasonal[data-motion-policy="disabled"] :is(.new-year-ribbons,.new-year-banner-year) { animation:none !important; }
+@media(prefers-reduced-motion:reduce) { .seasonal:not(.seasonal-motion-full) :is(.new-year-ribbons,.new-year-banner-year) { animation:none; } }
+@media(max-width:600px) { .seasonal--new_year:has(.auth-container) { padding:18px; } .seasonal--new_year .auth-container { padding:26px; } .seasonal--new_year .seasonal-year { font-size:65px; bottom:3%; } }
+@media print { .new-year-fireworks,.new-year-ribbons,.gift-widget { display:none !important; } }
+
+/* New Year cinematic revision: explicit page classes avoid background ambiguity. */
+.seasonal--new_year.seasonal-login { min-height:100vh; margin:0; padding:24px; box-sizing:border-box; display:flex; justify-content:center; align-items:center; background:#071a36 url(../images/newyear-waterfront-cinematic.webp) center / cover no-repeat fixed; }
+.seasonal--new_year.seasonal-app { min-height:100vh; background:#071a36 url(../images/newyear-waterfront-cinematic.webp) center / cover no-repeat fixed; }
+.seasonal--new_year .new-year-fireworks { z-index:2; }
+.seasonal--new_year .new-year-ribbons { z-index:1; }
+.seasonal--new_year .seasonal-particles { z-index:3; }
+.seasonal--new_year .seasonal-year { z-index:1; right:4%; bottom:6%; font-size:clamp(70px,12vw,160px); opacity:.84; letter-spacing:.04em; color:#edce91; background:linear-gradient(110deg,#a97730 15%,#f7e5b5 40%,#c49a50 62%,#fff1c8 80%,#b68739 100%); background-size:250% auto; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:gold-reflection 9s ease-in-out infinite alternate; }
+.seasonal--new_year .seasonal-welcome { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:20px; }
+.new-year-welcome-copy { position:relative; z-index:1; min-width:0; }
+.new-year-banner-year { position:relative; right:auto; bottom:auto; z-index:1; font:700 clamp(34px,5vw,66px) Georgia,serif; opacity:.75; color:#f6dfad; white-space:nowrap; }
+.gift-trigger > span:last-child,.seasonal--christmas .gift-trigger > span:last-child { font-size:17px; line-height:1.45; }
+@keyframes gold-reflection { from { background-position:0% 50%; } to { background-position:100% 50%; } }
+.seasonal-motion-off .seasonal-year,.seasonal[data-motion-policy="disabled"] .seasonal-year { animation:none !important; }
+@media(prefers-reduced-motion:reduce) { .seasonal:not(.seasonal-motion-full) .seasonal-year { animation:none !important; } .seasonal--new_year.seasonal-motion-full .seasonal-year { animation:gold-reflection 9s ease-in-out infinite alternate !important; } }
+@media(max-width:600px) { .seasonal--new_year.seasonal-login { padding:18px; } .seasonal--new_year .seasonal-welcome { grid-template-columns:1fr; gap:8px; } .new-year-banner-year { justify-self:end; font-size:38px; } .gift-trigger > span:last-child,.seasonal--christmas .gift-trigger > span:last-child { font-size:15px; } }
+
+/* Seasonal artwork and pseudo-elements must never be printed. */
+@media print {
+  body.seasonal { background: var(--bg, white) !important; }
+  .seasonal--christmas .navbar::after, .seasonal-welcome::before, .seasonal-welcome::after { display: none !important; content: none !important; }
+}

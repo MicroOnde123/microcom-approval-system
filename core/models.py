@@ -55,3 +55,30 @@ class CompanyDocumentSettings(models.Model):
 
     def __str__(self):
         return str(_("Company and document settings"))
+
+
+class SeasonalAppearance(models.Model):
+    id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
+    enabled = models.BooleanField(default=False)
+    theme = models.CharField(max_length=12, choices=[("christmas", "Christmas"), ("new_year", "New Year")], default="christmas")
+    animation_policy = models.CharField(_("Animation policy"), max_length=12, choices=[("enabled", _("Enabled by default")), ("system", _("Respect browser preferences")), ("disabled", _("Disabled"))], default="enabled", help_text=_("Enabled starts seasonal motion by default. Users can pause it. Respect browser preferences follows reduced-motion settings."))
+
+    class Meta:
+        verbose_name = "Seasonal appearance"
+        verbose_name_plural = "Seasonal appearance"
+        constraints = [models.CheckConstraint(condition=models.Q(pk=1), name="core_single_seasonal_appearance")]
+
+    def __str__(self):
+        return "Seasonal appearance"
+
+
+class SeasonalAppreciation(models.Model):
+    user = models.ForeignKey("accounts.User", on_delete=models.CASCADE)
+    theme = models.CharField(max_length=12)
+    period = models.PositiveIntegerField()
+    word_index = models.PositiveSmallIntegerField()
+    opened = models.BooleanField(default=False)
+    dashboard_celebrated = models.BooleanField(default=False)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["user", "theme", "period"], name="core_unique_seasonal_appreciation")]

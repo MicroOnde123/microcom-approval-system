@@ -90,11 +90,14 @@
     </style>
 
     <link rel="stylesheet" href="{% static 'css/app-layout.css' %}">
+{% if seasonal_theme %}<link rel="stylesheet" href="{% static 'css/seasonal.css' %}?v=seasonal-release-1"><script defer src="{% static 'js/seasonal.js' %}?v=seasonal-release-1"></script>{% endif %}
 </head>
 
-<body>
+<body{% if seasonal_theme %} class="seasonal seasonal--{{ seasonal_theme }} seasonal-login" data-motion-policy="{{ seasonal_animation_policy }}"{% endif %}>
 
+    {% if seasonal_theme %}<div class="seasonal-scene" aria-hidden="true">{% if seasonal_theme == "christmas" %}<div class="christmas-motion" aria-hidden="true"></div><div class="christmas-bokeh"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="christmas-ornaments"><i></i><i></i><i></i><i></i></div><div class="christmas-fairy-lights"></div>{% endif %}<div class="seasonal-particles"></div><div class="seasonal-illustration"></div>{% if seasonal_theme == "new_year" %}<canvas class="new-year-fireworks"></canvas><div class="new-year-ribbons"></div><div class="seasonal-year" aria-hidden="true">{{ seasonal_year }}</div>{% endif %}</div>{% endif %}
     <div class="container auth-container">
+        {% if seasonal_theme %}<div class="seasonal-greeting">{% if seasonal_theme == "christmas" %}Joyeux Noël <span>·</span> Merry Christmas{% else %}Bonne année <span>·</span> Happy New Year {{ seasonal_year }}{% endif %}</div>{% endif %}
 
         <h2>{% trans "Microcom Approval System" %}</h2>
 
@@ -115,6 +118,7 @@
             </a>
 
         </form>
+        {% if seasonal_theme %}{% include "includes/seasonal_motion_controls.html" %}{% endif %}
 
     </div>
 

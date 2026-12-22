@@ -599,15 +599,17 @@
 </style>
     <link rel="stylesheet" href="{% static 'css/app-layout.css' %}">
     <link rel="stylesheet" href="{% static 'css/action_layout.css' %}">
+{% if seasonal_theme %}<link rel="stylesheet" href="{% static 'css/seasonal.css' %}?v=seasonal-release-1"><script defer src="{% static 'js/seasonal.js' %}?v=seasonal-release-1"></script>{% endif %}
 </head>
 
-<body>
+<body{% if seasonal_theme %} class="seasonal seasonal--{{ seasonal_theme }} seasonal-app" data-motion-policy="{{ seasonal_animation_policy }}"{% endif %}>
     {% if user.is_authenticated %}
     <link rel="stylesheet" href="{% static 'css/workflow_notifications.css' %}">
     <script src="{% static 'js/workflow_notifications.js' %}" defer data-live-url="{% url 'notification_snapshot' %}"
         data-refresh-error="{% trans 'Notifications could not be refreshed. Please retry.' %}"
         data-handled="{% trans 'Already handled' %}"></script>{% endif %}
     <div class="navbar">
+        {% if seasonal_theme %}<div class="seasonal-lights" aria-hidden="true"></div>{% if seasonal_theme == "christmas" %}<div class="christmas-nav-garland" aria-hidden="true"><div class="christmas-fairy-lights"></div></div>{% endif %}{% endif %}
         <div class="nav-left">
             <div class="brand">{% trans "Microcom Approval System" %}</div>
 
@@ -636,6 +638,7 @@
         </div>
 
         <div class="nav-right">
+            {% if seasonal_theme %}{% include "includes/seasonal_motion_controls.html" %}{% endif %}
             {% if user.is_authenticated %}
             {% include "includes/workflow_notifications.html" %}
             {% endif %}

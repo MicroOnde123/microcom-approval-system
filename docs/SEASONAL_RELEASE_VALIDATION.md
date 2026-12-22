@@ -1,0 +1,11 @@
+# Seasonal release validation
+
+The release defaults to disabled. Theme selection and animation policy are restricted to Django Admin superusers. Seasonal tables and endpoints are separate from approval, inventory, and financial business logic; the shared template context adds a seasonal configuration lookup.
+
+A clean isolated PostgreSQL 18 database applied all migrations, including core 0004 through 0008. Django checks and the migration consistency check passed. Existing inventory and financial audit triggers remained enabled; direct attempts to truncate price history and adjusted financial evidence were rejected.
+
+A selected PostgreSQL regression run initially reported three errors across two approval concurrency tests. The first test body completed but Django's TransactionTestCase cleanup attempted to truncate protected price history and failed. Because that cleanup did not run, the second test encountered duplicate fixture data, followed by another blocked cleanup. This was a test isolation failure, not evidence that the guard was disabled or that the second test body ran successfully. A clean rerun excluding those two transaction tests passed 120 tests. Each unchanged concurrency test body then passed separately on a fresh isolated PostgreSQL database; this does not claim that Django's normal flush lifecycle passed.
+
+Static collection and WhiteNoise delivery were checked in an isolated environment. A browser print-media check confirmed that the tested seasonal background and decorations are hidden, but does not replace reviewing representative generated PDFs or physical prints. Both themes were switched and disabled without a restart in isolation. The disabled login and dashboard responses contained no seasonal assets or gift controls.
+
+Before deployment, independently verify the production migration plan, take and verify a fresh protected database backup, check the approved immutable commit, rehearse recovery, and review representative printed documents. Preserve the existing audit guards. A code rollback can leave the seasonal tables in place; reversing these migrations would remove seasonal settings and appreciation history.
