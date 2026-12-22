@@ -116,3 +116,28 @@ def receipt_detail(request, receipt_id):
         "mode": "history", **display_receipt(receipt),
         "history_url": reverse("material_receipt_history") + ("?" + query if query else ""),
     })
+
+
+@login_required
+@require_GET
+@never_cache
+def receipt_print(request, receipt_id):
+    """Render a receipt without changing the receipt or stock ledger."""
+    from django.utils.translation import get_language
+    from core.models import CompanyDocumentSettings
+
+    authorize(request.user)
+    receipt = get_object_or_404(receipt_queryset(), pk=receipt_id)
+    displayed = display_receipt(receipt)
+    company = CompanyDocumentSettings.objects.filter(pk=1).first()
+    # Project only descriptive fields; prices and balances never enter the document.
+    rows = [{"material": {key: row["material"].get(key, "") for key in
+                          ("name", "code", "unit", "category_name", "category_code", "description")},
+             "quantity": row["line"].quantity, "movement_id": row["line"].movement_id,
+             "snapshot_recorded": row["snapshot_recorded"]}
+            for row in displayed["line_rows"]]
+    return render(request, "inventory/receipt_print.html", {
+        "receipt": receipt, "rows": rows, "transaction_label": displayed["transaction_label"],
+        "company": company,
+        "french": (get_language() or "").startswith("fr"),
+    })

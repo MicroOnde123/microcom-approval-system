@@ -1,10 +1,10 @@
 {% extends "base.html" %}{% load i18n static %}
 {% block title %}{% trans "Receipt details" %} {{ receipt.reference }}{% endblock %}
 {% block page_layout %}app-container--reading{% endblock %}
-{% block content %}<link rel="stylesheet" href="{% static 'css/material_entries.css' %}">
+{% block content %}<link rel="stylesheet" href="{% static 'css/material_entries.css' %}?v=receipt-actions-1">
 <div class="page-header entry-page-header"><div><h1>{% trans "Material Entries" %}</h1><p class="muted">{% trans "Read-only receipt record" %}</p></div></div>
 {% include "inventory/entry_tabs.html" %}
-<div class="entry-receipt-detail-header"><h2>{% trans "Receipt details" %}</h2><a class="btn btn-secondary" href="{{ history_url }}">{% trans "Back to receipt history" %}</a></div>
+<div class="entry-receipt-detail-header"><h2>{% trans "Receipt details" %}</h2><nav class="entry-receipt-actions" aria-label="{% trans 'Receipt details' %}"><a class="btn btn-secondary" href="{{ history_url }}">{% trans "Back to receipt history" %}</a><a class="btn" href="{% url 'material_receipt_print' receipt.pk %}" target="_blank" rel="noopener">{% get_current_language as be_language %}{% if be_language|slice:":2" == "fr" %}Imprimer le bon d&#39;entr&eacute;e{% else %}Print stock entry slip{% endif %}</a></nav></div>
 <p class="entry-reference entry-detail-reference">{{ receipt.reference }}</p>
 <section class="entry-review-section"><div class="entry-review-section-heading"><h3>{% trans "Delivery information" %}</h3><span class="entry-type-badge">{{ transaction_label }}</span></div>
 <dl class="entry-summary"><div><dt>{% trans "Supplier" %}</dt><dd>{{ receipt.supplier|default:'-' }}</dd></div><div><dt>{% trans "Delivery/reference number" %}</dt><dd>{{ receipt.delivery_reference|default:'-' }}</dd></div>

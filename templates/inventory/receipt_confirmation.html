@@ -16,6 +16,6 @@
 <dl class="entry-summary"><div><dt>{% trans "Quantity received" %}</dt><dd>{{ item.line.quantity }} {{ item.material.unit }}</dd></div><div><dt>{% trans "Stock after receipt" %}</dt><dd>{{ item.line.stock_after }} {{ item.material.unit }}</dd></div></dl>
 </div>
 {% empty %}<p class="message error">{% trans "No receipt lines are available. Ask a stock administrator to review this record." %}</p>{% endfor %}
-<nav class="entry-confirmation-actions" aria-label="{% trans 'Receipt details' %}"><a class="btn" href="{% url 'material_receipt_detail' result.pk %}">{% trans "View receipt details" %}</a><a class="btn btn-secondary" href="{% url 'material_receipt_history' %}">{% trans "Receipt History" %}</a></nav>
+<nav class="entry-confirmation-actions" aria-label="{% trans 'Receipt details' %}"><a class="btn btn-secondary" href="{% url 'material_receipt_history' %}">{% trans "Receipt History" %}</a><a class="btn" href="{% url 'material_receipt_detail' result.pk %}">{% trans "View receipt details" %}</a><a class="btn" href="{% url 'material_receipt_print' result.pk %}" target="_blank" rel="noopener">{% get_current_language as be_language %}{% if be_language|slice:":2" == "fr" %}Imprimer le bon d&#39;entr&eacute;e{% else %}Print stock entry slip{% endif %}</a></nav>
 </section>
 <div class="entry-confirmation-next"><h2>{% trans "New Entry" %}</h2><a class="btn btn-secondary" href="{% url 'material_entries' %}?mode={{ mode }}">{% trans "New Entry" %}</a></div>

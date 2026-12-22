@@ -6,7 +6,7 @@
 {% get_current_language as entry_language %}
 <link rel="stylesheet" href="{% static 'css/entry_dates.css' %}">
 <script src="{% static 'js/entry_dates.js' %}" defer></script>
-<link rel="stylesheet" href="{% static 'css/material_entries.css' %}">
+<link rel="stylesheet" href="{% static 'css/material_entries.css' %}?v=receipt-actions-1">
 <div class="page-header entry-page-header"><div><h1>{% trans "Material Entries" %}</h1><p class="muted">{% trans "Enter receipt details, verify, then confirm." %}</p></div>
 <a class="btn btn-secondary" href="{% url 'material_entries' %}?mode={{ mode }}">{% trans "New Entry" %}</a></div>
 {% include "inventory/entry_tabs.html" %}

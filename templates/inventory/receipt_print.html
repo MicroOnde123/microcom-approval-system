@@ -1,0 +1,31 @@
+{% load static i18n l10n %}
+<!doctype html>
+<html lang="{% if french %}fr{% else %}en{% endif %}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if french %}Bon d&#39;entr&eacute;e{% else %}Stock entry slip{% endif %} - {{ receipt.reference }}</title>
+<link rel="stylesheet" href="{% static 'css/receipt_print.css' %}">
+</head>
+<body>
+<nav class="top-actions" aria-label="{% if french %}Actions du document{% else %}Document actions{% endif %}">
+<button class="btn" type="button" onclick="window.print()">{% if french %}Imprimer / Enregistrer en PDF{% else %}Print / Save as PDF{% endif %}</button>
+<a class="btn" href="{% url 'material_receipt_detail' receipt.pk %}">{% if french %}Retour au re&ccedil;u{% else %}Back to receipt{% endif %}</a>
+</nav>
+<div class="print-sheet"><main class="document">
+<header class="company-header">
+<div><div class="company-title">{{ company.company_name|default:'MICROCOM KINSHASA' }}</div><div>{% if french %}Service technique{% else %}Technical Service{% endif %}</div></div>
+<div class="doc-meta"><strong>{% if french %}R&eacute;f&eacute;rence{% else %}Reference{% endif %}:</strong> <span>{{ receipt.reference }}</span><br><strong>{% if french %}Date de r&eacute;ception{% else %}Receipt date{% endif %}:</strong> {% include 'inventory/receipt_date.html' with value=receipt.received_on %}</div>
+</header>
+<h1 class="main-title">{% if french %}Bon d&#39;entr&eacute;e{% else %}Stock entry slip{% endif %}</h1>
+<h2 class="section-title">{% if french %}Informations de r&eacute;ception{% else %}Receipt information{% endif %}</h2>
+<table class="info-table"><tbody>
+<tr><th scope="row">{% if french %}Enregistr&eacute; le{% else %}Recorded at{% endif %}</th><td>{% include 'inventory/receipt_date.html' with value=receipt.created_at %} {{ receipt.created_at|date:'H:i:s T' }}</td><th scope="row">{% if french %}Enregistr&eacute; par{% else %}Registered by{% endif %}</th><td>{{ receipt.created_by.full_name|default:receipt.created_by.username }}</td></tr>
+<tr><th scope="row">{% if french %}Type d&#39;op&eacute;ration{% else %}Transaction type{% endif %}</th><td colspan="3">{{ transaction_label }}</td></tr>
+{% if receipt.supplier %}<tr><th scope="row">{% if french %}Fournisseur{% else %}Supplier{% endif %}</th><td colspan="3">{{ receipt.supplier }}</td></tr>{% endif %}
+{% if receipt.delivery_reference %}<tr><th scope="row">{% if french %}R&eacute;f&eacute;rence de livraison{% else %}Delivery reference{% endif %}</th><td colspan="3">{{ receipt.delivery_reference }}</td></tr>{% endif %}
+</tbody></table>
+<h2 class="section-title">{% if french %}Mat&eacute;riels re&ccedil;us{% else %}Materials received{% endif %}</h2>
+<table class="materials-table"><thead><tr><th scope="col">{% if french %}Mat&eacute;riel / description{% else %}Material / description{% endif %}</th><th scope="col">{% if french %}Code{% else %}Code{% endif %}</th><th scope="col">{% if french %}Cat&eacute;gorie{% else %}Category{% endif %}</th><th scope="col">{% if french %}N&deg; mouvement de stock{% else %}Stock movement ID{% endif %}</th><th scope="col">{% if french %}Quantit&eacute;{% else %}Quantity{% endif %}</th><th scope="col">{% if french %}Unit&eacute;{% else %}Unit{% endif %}</th></tr></thead>
+<tbody>{% for row in rows %}<tr><td><strong>{{ row.material.name }}</strong>{% if row.material.description %}<div class="description">{{ row.material.description }}</div>{% endif %}{% if not row.snapshot_recorded %}<div class="legacy">{% if french %}Catalogue actuel : les d&eacute;tails d&#39;origine ne sont pas enregistr&eacute;s.{% else %}Current catalogue: original details were not recorded.{% endif %}</div>{% endif %}</td><td>{{ row.material.code|default:'-' }}</td><td>{{ row.material.category_name|default:'-' }}{% if row.material.category_code %} ({{ row.material.category_code }}){% endif %}</td><td class="movement">{% if row.movement_id %}#{{ row.movement_id|unlocalize }}{% elif french %}Non disponible{% else %}Unavailable{% endif %}</td><td class="quantity">{{ row.quantity }}</td><td>{{ row.material.unit|default:'-' }}</td></tr>{% empty %}<tr><td colspan="6">{% if french %}Aucune ligne enregistr&eacute;e.{% else %}No receipt lines recorded.{% endif %}</td></tr>{% endfor %}</tbody></table>
+{% if receipt.notes %}<h2 class="section-title">Notes</h2><div class="notes-box">{{ receipt.notes }}</div>{% endif %}
+</main></div></body></html>

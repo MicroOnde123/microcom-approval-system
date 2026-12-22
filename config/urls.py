@@ -33,7 +33,7 @@ from requests_app.views import (
 
 from inventory.entry_views import material_entries, create_material_category, cancel_material_entry_draft
 from inventory.price_views import material_price
-from inventory.receipt_history import receipt_history, receipt_detail
+from inventory.receipt_history import receipt_history, receipt_detail, receipt_print
 
 urlpatterns = [
     path("requests/site-directory/", site_search, name="site_search"),
@@ -43,6 +43,7 @@ urlpatterns = [
     path("materials/entries/prices/<int:material_id>/", material_price, name="material_entry_price"),
     path("materials/entries/history/", receipt_history, name="material_receipt_history"),
     path("materials/entries/receipts/<int:receipt_id>/", receipt_detail, name="material_receipt_detail"),
+    path("materials/entries/receipts/<int:receipt_id>/print/", receipt_print, name="material_receipt_print"),
     path("materials/categories/create/", create_material_category, name="create_material_category"),
     path("materials/entries/", material_entries, name="material_entries"),
     path("materials/entries/drafts/<int:draft_id>/cancel/", cancel_material_entry_draft, name="cancel_material_entry_draft"),

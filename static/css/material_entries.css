@@ -179,11 +179,14 @@
 .entry-confirmation-reference { user-select:all; white-space:normal; overflow-wrap:anywhere; }
 .entry-confirmation .entry-summary { margin-top:16px; }
 .entry-confirmation-material { border-top:1px solid #b9dfc8; padding-top:16px; margin-top:16px; }
-.entry-confirmation-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+.entry-receipt-actions, .entry-confirmation-actions { display:flex; flex-wrap:wrap; align-items:stretch; justify-content:flex-end; gap:12px; }
+.entry-receipt-actions { margin-left:auto; }
+.entry-receipt-actions .btn, .entry-confirmation-actions .btn { min-height:42px; box-sizing:border-box; }
+.entry-confirmation-actions { margin-top:16px; }
 .entry-confirmation-next { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; border-top:1px solid var(--border); padding-top:20px; margin:24px 0 16px; }
 .entry-confirmation-next h2 { font-size:18px; color:var(--primary); margin:0; }
 #receipt-completed-title:focus-visible { outline:2px solid #166534; outline-offset:4px; }
-@media(max-width:540px) { .entry-confirmation-actions { flex-direction:column; } .entry-confirmation-actions .btn { text-align:center; white-space:normal; } }
+@media(max-width:540px) { .entry-receipt-actions, .entry-confirmation-actions { width:100%; flex-direction:column; } .entry-receipt-actions .btn, .entry-confirmation-actions .btn { width:100%; text-align:center; white-space:normal; } }
 
 /* Compact saved drafts and two-section material registration. */
 .entry-drafts-panel { padding:12px 16px; background:#f8fafc; }
